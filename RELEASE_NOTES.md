@@ -1,6 +1,6 @@
 # Release Notes Template
 
-## go_encrypt v1.0.0
+## go_encrypt v1.1
 
 ### 新增功能
 - 🎯 跨平台支持：Windows x64、Linux x64、macOS ARM、Linux ARM
