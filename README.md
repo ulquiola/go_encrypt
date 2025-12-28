@@ -15,15 +15,79 @@
 
 ## 安装
 
-确保已安装 Go 1.16 或更高版本。
+确保已安装 Go 1.22 或更高版本。
+
+### 从 GitHub Release 下载
+
+访问项目的 [Releases 页面](../../releases)，根据您的平台下载对应的二进制文件。
+
+| 平台 | 架构 | 文件名示例 |
+|------|------|-----------|
+| Windows | x64 | `go_encrypt-v1.0.0-windows-amd64.exe` |
+| Linux | x64 | `go_encrypt-v1.0.0-linux-amd64` |
+| macOS | ARM | `go_encrypt-v1.0.0-darwin-arm64` |
+| Linux | ARM | `go_encrypt-v1.0.0-linux-arm64` |
+
+### 本地编译
 
 ```bash
 # 克隆或下载本项目
 cd go_encrypt
 
+# 下载依赖
+go mod download
+
 # 编译程序
 go build -o go_encrypt go_encrypt.go
 ```
+
+### 跨平台构建
+
+项目提供了自动化构建脚本，可以一键生成多个平台的可执行文件：
+
+```bash
+# 构建所有平台版本
+./build.sh
+
+# 构建特定版本（使用 git tag）
+git tag v1.0.0
+./build.sh
+```
+
+构建的可执行文件会自动包含版本号，文件名格式为：`go_encrypt-{version}-{os}-{arch}`
+
+### 发布到 GitHub
+
+使用提供的发布脚本可以自动创建 GitHub Release 并上传构建产物：
+
+```bash
+# 创建新版本标签
+git tag v1.0.0
+git push origin v1.0.0
+
+# 编辑 RELEASE_NOTES.md 更新发布说明
+
+# 构建并发布
+chmod +x release.sh
+./release.sh v1.0.0 RELEASE_NOTES.md
+```
+
+## 版本控制
+
+版本号通过 **Git Tag** 控制：
+
+```bash
+# 创建新版本标签
+git tag v1.0.0
+
+# 构建时自动读取版本
+./build.sh  # 输出: Building for windows/amd64 (version=v1.0.0)
+
+# 手动指定版本
+VERSION=1.2.3 ./build.sh
+```
+
+如果没有 tag，版本号默认为 `dev`。
 
 ## 使用方法
 

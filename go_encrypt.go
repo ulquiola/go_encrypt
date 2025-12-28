@@ -16,6 +16,9 @@ import (
 
 const defaultKey = "your_32_byte_key_here_pass@word_" // 32字节密钥
 
+// Version can be set at build time using -ldflags "-X main.Version=..."
+var Version string = "dev"
+
 func encryptFile(src, dst string, key []byte) error {
         srcFile, err := os.Open(src)
         if err != nil {
@@ -51,7 +54,6 @@ func encryptFile(src, dst string, key []byte) error {
 
         // 创建CTR流加密器
         stream := cipher.NewCTR(block, iv)
-        writer := &cipher.StreamWriter{S: stream, W: dstFile}
 
         // 创建进度条
         bar := progressbar.NewOptions64(
@@ -65,7 +67,9 @@ func encryptFile(src, dst string, key []byte) error {
                         fmt.Fprintf(os.Stderr, "\n")
                 }),
         )
-        writer = &cipher.StreamWriter{S: stream, W: bar}
+
+        // 使用MultiWriter同时写入文件和进度条
+        writer := &cipher.StreamWriter{S: stream, W: io.MultiWriter(dstFile, bar)}
 
         // 流式拷贝数据（自动加密）
         if _, err := io.Copy(writer, srcFile); err != nil {

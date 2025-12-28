@@ -23,3 +23,14 @@ go.work.sum
 
 # env file
 .env
+data/*
+encrypt/*
+decrypt/*
+bin/*
+
+# Build artifacts in project root
+go_encrypt-*
+
+# OS specific files
+.DS_Store
+Thumbs.db
